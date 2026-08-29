@@ -1,0 +1,18 @@
+services:
+  probe:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sh", "-c", "test \"$${FILE_VALUE}\" != missing && sleep infinity"]
+    env_file: ./service.env
+    configs:
+      - source: probe-config
+        target: /inputs/config.txt
+    volumes:
+      - type: bind
+        source: ./bind.txt
+        target: /inputs/bind.txt
+        read_only: true
+
+configs:
+  probe-config:
+    file: ./config.txt

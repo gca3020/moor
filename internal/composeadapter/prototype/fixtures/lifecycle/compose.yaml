@@ -1,0 +1,21 @@
+services:
+  probe:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sh", "-c", "test \"$PROBE_MESSAGE\" = explicit-value && sleep infinity"]
+    environment:
+      PROBE_MESSAGE: ${PROBE_MESSAGE:?probe message missing}
+    healthcheck:
+      test: ["CMD", "sh", "-c", "test \"$PROBE_MESSAGE\" = explicit-value"]
+      interval: 1s
+      timeout: 1s
+      retries: 10
+    networks: [probe]
+    volumes:
+      - probe-data:/data
+
+networks:
+  probe: {}
+
+volumes:
+  probe-data: {}

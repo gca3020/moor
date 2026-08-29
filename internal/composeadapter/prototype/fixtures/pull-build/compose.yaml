@@ -1,0 +1,12 @@
+services:
+  pulled:
+    image: busybox:1.37.0-glibc
+    pull_policy: missing
+    command: ["sleep", "infinity"]
+
+  built:
+    image: moor-sdk-build-probe:prototype
+    pull_policy: build
+    build:
+      context: ./build
+    command: ["sleep", "infinity"]

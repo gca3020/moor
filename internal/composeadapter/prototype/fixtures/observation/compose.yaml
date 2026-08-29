@@ -1,0 +1,31 @@
+services:
+  healthy:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 1s
+      timeout: 1s
+      retries: 1
+
+  unhealthy:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "false"]
+      interval: 1s
+      timeout: 1s
+      retries: 1
+
+  exited:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sh", "-c", "exit 7"]
+
+  restarting:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sh", "-c", "exit 1"]
+    restart: always

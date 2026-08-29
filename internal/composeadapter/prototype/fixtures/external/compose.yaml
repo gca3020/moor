@@ -1,0 +1,18 @@
+services:
+  probe:
+    image: alpine:3.22
+    pull_policy: missing
+    command: ["sleep", "infinity"]
+    networks: [operator-network]
+    volumes:
+      - operator-volume:/operator-data
+
+networks:
+  operator-network:
+    external: true
+    name: moor-sdk-external-network
+
+volumes:
+  operator-volume:
+    external: true
+    name: moor-sdk-external-volume

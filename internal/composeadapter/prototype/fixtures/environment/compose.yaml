@@ -1,0 +1,7 @@
+services:
+  probe:
+    image: alpine:3.22
+    command: ["sleep", "infinity"]
+    environment:
+      EXPLICIT: ${MOOR_EXPLICIT_PROBE:?explicit probe missing}
+      AMBIENT: ${MOOR_AMBIENT_PROBE-unset}
